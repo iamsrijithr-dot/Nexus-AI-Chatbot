@@ -1,0 +1,2301 @@
+/* =========================================================
+   NEXUS AI — FUTURISTIC AI APPLICATION
+   VERSION 3.0
+========================================================= */
+
+
+/* =========================================================
+   01. ROOT VARIABLES
+========================================================= */
+
+:root {
+    --bg: #050907;
+    --sidebar: #080f0c;
+    --surface: #0b1410;
+    --surface-2: #101d16;
+
+    --green: #00ffa3;
+    --green-dim: #00c77d;
+    --cyan: #00e5ff;
+
+    --text: #e8fff3;
+    --muted: #82968a;
+
+    --border: rgba(0, 255, 163, 0.13);
+    --border-bright: rgba(0, 255, 163, 0.35);
+
+    --sidebar-width: 255px;
+    --header-height: 76px;
+
+    --font-main: Inter, Arial, sans-serif;
+    --font-tech: "Space Mono", Consolas, monospace;
+}
+
+
+/* =========================================================
+   02. RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    width: 100%;
+    height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+
+    background: var(--bg);
+    color: var(--text);
+
+    font-family: var(--font-main);
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =========================================================
+   03. BACKGROUND
+========================================================= */
+
+body::before {
+    content: "";
+
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(rgba(0,255,163,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,163,.018) 1px, transparent 1px);
+
+    background-size: 42px 42px;
+
+    mask-image: linear-gradient(to bottom, black, transparent 90%);
+
+    z-index: 0;
+}
+
+body::after {
+    content: "";
+
+    position: fixed;
+
+    width: 400px;
+    height: 400px;
+
+    top: -250px;
+    right: -100px;
+
+    background: rgba(0,255,163,.07);
+
+    filter: blur(120px);
+    border-radius: 50%;
+
+    pointer-events: none;
+    z-index: 0;
+}
+
+
+/* =========================================================
+   04. APPLICATION LAYOUT
+========================================================= */
+
+.app-container {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+
+    width: 100%;
+    height: 100dvh;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   05. SIDEBAR
+========================================================= */
+
+.sidebar {
+    position: relative;
+    z-index: 20;
+
+    display: flex;
+    flex-direction: column;
+
+    flex: 0 0 var(--sidebar-width);
+
+    width: var(--sidebar-width);
+    height: 100%;
+
+    padding: 27px 18px 20px;
+
+    background: rgba(7, 15, 11, .97);
+
+    border-right: 1px solid var(--border);
+
+    backdrop-filter: blur(20px);
+}
+
+.sidebar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 55px;
+}
+
+.logo {
+    color: var(--green);
+
+    font-family: var(--font-tech);
+    font-size: 23px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    text-shadow: 0 0 18px rgba(0,255,163,.35);
+}
+
+.logo span {
+    color: white;
+}
+
+.sidebar-label {
+    margin: 0 0 15px 12px;
+
+    color: #52675b;
+
+    font-family: var(--font-tech);
+    font-size: 9px;
+
+    letter-spacing: 2px;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    width: 100%;
+    padding: 14px 13px;
+
+    color: var(--muted);
+    background: transparent;
+
+    text-decoration: none;
+    text-align: left;
+
+    font-family: var(--font-tech);
+    font-size: 11px;
+
+    border: 1px solid transparent;
+    border-radius: 7px;
+
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--green);
+
+    background: rgba(0,255,163,.065);
+
+    border-color: var(--border);
+}
+
+.nav-icon {
+    width: 22px;
+    flex-shrink: 0;
+
+    font-size: 17px;
+    text-align: center;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+}
+
+.system-status {
+    display: flex;
+    align-items: center;
+
+    gap: 11px;
+
+    padding: 15px 12px;
+
+    background: rgba(0,255,163,.035);
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+}
+
+.system-status strong {
+    display: block;
+
+    color: var(--green);
+
+    font-family: var(--font-tech);
+    font-size: 9px;
+
+    letter-spacing: 1px;
+}
+
+.system-status small {
+    display: block;
+
+    margin-top: 5px;
+
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.sidebar-version {
+    margin-top: 20px;
+
+    color: #53675b;
+
+    font-family: var(--font-tech);
+    font-size: 8px;
+
+    letter-spacing: 1px;
+}
+
+.sidebar-close,
+.menu-button {
+    display: none;
+}
+
+
+/* =========================================================
+   05A. CHAT HISTORY AND SEARCH
+========================================================= */
+
+.chat-history {
+    margin-top: 25px;
+    padding: 0 10px;
+}
+
+.history-header {
+    margin-bottom: 13px;
+    color: var(--green);
+    font-family: var(--font-tech);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.chat-search {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+
+    color: var(--text);
+    background: #050c08;
+
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    outline: none;
+
+    font-family: var(--font-main);
+    font-size: 11px;
+
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.chat-search::placeholder {
+    color: #718078;
+}
+
+.chat-search:hover {
+    border-color: var(--border-bright);
+}
+
+.chat-search:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 2px rgba(0, 255, 163, .07);
+}
+
+.chat-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    max-height: 45vh;
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: #176c49 transparent;
+}
+
+.chat-history-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.chat-history-list::-webkit-scrollbar-thumb {
+    background: rgba(0, 255, 163, .3);
+    border-radius: 10px;
+}
+
+.history-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    padding: 4px;
+    border-radius: 7px;
+
+    transition: background .2s ease;
+}
+
+.history-item:hover,
+.history-item.active {
+    background: rgba(0, 255, 163, .07);
+}
+
+.history-chat-button {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+
+    padding: 9px 7px;
+
+    color: var(--muted);
+    background: transparent;
+    border: 0;
+
+    font-family: var(--font-main);
+    font-size: 11px;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    cursor: pointer;
+}
+
+.history-chat-button:hover,
+.history-item.active .history-chat-button {
+    color: var(--green);
+}
+
+.history-actions {
+    display: flex;
+    gap: 2px;
+}
+
+.history-action-button {
+    display: grid;
+    place-items: center;
+
+    width: 27px;
+    height: 27px;
+
+    color: var(--muted);
+    background: transparent;
+    border: 0;
+    border-radius: 5px;
+
+    cursor: pointer;
+    opacity: 0;
+    transition: .2s ease;
+}
+
+.history-item:hover .history-action-button,
+.history-item:focus-within .history-action-button {
+    opacity: 1;
+}
+
+.history-action-button:hover {
+    color: var(--green);
+    background: rgba(0, 255, 163, .12);
+}
+
+.history-action-button.delete:hover {
+    color: #ff5555;
+    background: rgba(255, 60, 60, .12);
+}
+
+.history-empty {
+    padding: 12px 5px;
+    color: #718078;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.sidebar-bottom {
+    padding-top: 12px;
+}
+
+@media (max-width: 700px) {
+    .chat-history {
+        margin-top: 20px;
+    }
+
+    .history-action-button {
+        opacity: 1;
+    }
+
+    .chat-history-list {
+        max-height: 38vh;
+    }
+}
+
+
+/* =========================================================
+   06. LIVE SERVER STATUS INDICATORS
+========================================================= */
+
+/* Default: ONLINE */
+
+.status-dot,
+.welcome-dot {
+    display: inline-block;
+
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    background: var(--green);
+    border-radius: 50%;
+
+    box-shadow: 0 0 12px var(--green);
+
+    animation: statusPulse 2s infinite;
+}
+
+/* ONLINE and ENGINE ACTIVE */
+
+.connection-indicator,
+.engine-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--green);
+
+    font-family: var(--font-tech);
+    font-size: 9px;
+
+    letter-spacing: 1px;
+
+    transition: color .3s ease;
+}
+
+/* OFFLINE and ENGINE INACTIVE */
+
+.connection-indicator.offline,
+.engine-status.offline {
+    color: #ff3b55;
+}
+
+.connection-indicator.offline .status-dot,
+.engine-status.offline .status-dot {
+    background: #ff3b55;
+
+    box-shadow:
+        0 0 8px #ff3b55,
+        0 0 18px rgba(255, 59, 85, .8);
+
+    animation: offlinePulse 1.2s infinite;
+}
+
+/* Green glow animation */
+
+@keyframes statusPulse {
+    50% {
+        opacity: .35;
+    }
+}
+
+/* Red glow animation */
+
+@keyframes offlinePulse {
+    50% {
+        opacity: .4;
+
+        box-shadow:
+            0 0 4px #ff3b55,
+            0 0 10px rgba(255, 59, 85, .5);
+    }
+}
+
+
+/* =========================================================
+   07. MAIN CONTENT
+========================================================= */
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    min-width: 0;
+    min-height: 0;
+
+    height: 100%;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   08. TOP BAR
+========================================================= */
+
+.top-bar {
+    position: relative;
+    z-index: 5;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    flex-shrink: 0;
+
+    height: var(--header-height);
+
+    padding: 0 35px;
+
+    background: rgba(5, 12, 8, .94);
+
+    border-bottom: 1px solid var(--border);
+
+    backdrop-filter: blur(15px);
+}
+
+.top-bar-left,
+.top-bar-right {
+    display: flex;
+    align-items: center;
+}
+
+.top-bar-left {
+    gap: 15px;
+}
+
+.top-bar-left h1 {
+    font-family: var(--font-tech);
+    font-size: 13px;
+
+    letter-spacing: 2px;
+}
+
+.top-bar-subtitle {
+    display: block;
+
+    margin-top: 5px;
+
+    color: var(--muted);
+
+    font-family: var(--font-tech);
+    font-size: 8px;
+
+    letter-spacing: 2px;
+}
+
+.top-bar-right {
+    gap: 20px;
+}
+
+.connection-indicator {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    color: var(--green);
+
+    font-family: var(--font-tech);
+    font-size: 9px;
+
+    letter-spacing: 1px;
+}
+
+.version {
+    padding: 7px 12px;
+
+    color: var(--green);
+
+    background: rgba(0,255,163,.05);
+
+    border: 1px solid var(--border);
+
+    font-family: var(--font-tech);
+    font-size: 9px;
+}
+
+
+/* =========================================================
+   09. WORKSPACE
+========================================================= */
+
+.workspace {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+
+    min-height: 0;
+    min-width: 0;
+
+    padding: 25px 35px 28px;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: #176c49 transparent;
+}
+
+
+/* =========================================================
+   10. WELCOME SECTION
+========================================================= */
+
+.welcome-section {
+    flex-shrink: 0;
+
+    margin: 0 auto 22px;
+
+    width: 100%;
+    max-width: 1050px;
+}
+
+.welcome-badge {
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    margin-bottom: 13px;
+
+    color: var(--cyan);
+
+    font-family: var(--font-tech);
+    font-size: 9px;
+
+    letter-spacing: 2px;
+}
+
+.welcome-dot {
+    width: 6px;
+    height: 6px;
+
+    background: var(--cyan);
+    box-shadow: 0 0 10px var(--cyan);
+}
+
+.welcome-section h2 {
+    font-size: clamp(25px, 3vw, 37px);
+
+    line-height: 1.25;
+    letter-spacing: -1.5px;
+
+    font-weight: 800;
+}
+
+.welcome-section h2 span {
+    color: var(--green);
+
+    text-shadow: 0 0 20px rgba(0,255,163,.14);
+}
+
+.welcome-section > p {
+    margin-top: 10px;
+
+    max-width: 620px;
+
+    color: var(--muted);
+
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+
+/* =========================================================
+   11. CHAT CONTAINER
+========================================================= */
+
+.chat-container {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1 0 430px;
+
+    min-height: 430px;
+    min-width: 0;
+
+    width: 100%;
+    max-width: 1050px;
+
+    margin: 0 auto;
+
+    overflow: hidden;
+
+    background: rgba(8,17,12,.92);
+
+    border: 1px solid var(--border);
+    border-radius: 11px;
+
+    box-shadow:
+        0 0 35px rgba(0,255,163,.035),
+        inset 0 0 25px rgba(0,255,163,.01);
+}
+
+
+/* =========================================================
+   12. CHAT HEADER
+========================================================= */
+
+.chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    flex-shrink: 0;
+
+    padding: 17px 22px;
+
+    background: linear-gradient(
+        110deg,
+        rgba(0,255,163,.065),
+        rgba(0,229,255,.025)
+    );
+
+    border-bottom: 1px solid var(--border);
+}
+
+.chat-title {
+    display: flex;
+    align-items: center;
+
+    gap: 13px;
+}
+
+.terminal-icon {
+    display: grid;
+    place-items: center;
+
+    width: 35px;
+    height: 35px;
+
+    color: var(--green);
+
+    background: rgba(0,255,163,.08);
+
+    border: 1px solid var(--border-bright);
+    border-radius: 7px;
+
+    font-family: var(--font-tech);
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.chat-title h2 {
+    font-family: var(--font-tech);
+    font-size: 11px;
+
+    letter-spacing: 2px;
+}
+
+.chat-title div > span {
+    display: block;
+
+    margin-top: 5px;
+
+    color: var(--muted);
+
+    font-family: var(--font-tech);
+    font-size: 8px;
+
+    letter-spacing: 1px;
+}
+
+.engine-status {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--green);
+
+    font-family: var(--font-tech);
+    font-size: 9px;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   13. CHAT MESSAGE AREA
+========================================================= */
+
+.chat-messages {
+    display: flex;
+    flex-direction: column;
+
+    flex: 1;
+    min-height: 0;
+
+    gap: 20px;
+
+    padding: 25px clamp(15px, 4vw, 45px);
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    overscroll-behavior: contain;
+
+    scroll-behavior: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: #176c49 transparent;
+}
+
+.chat-messages::-webkit-scrollbar,
+.workspace::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-thumb,
+.workspace::-webkit-scrollbar-thumb {
+    background: #176c49;
+    border-radius: 10px;
+}
+
+
+/* =========================================================
+   14. MESSAGE LABEL
+========================================================= */
+
+.message-label {
+    margin-bottom: 10px;
+
+    color: var(--green);
+
+    font-family: var(--font-tech);
+    font-size: 9px;
+
+    letter-spacing: 2px;
+}
+
+
+/* =========================================================
+   15. USER MESSAGE
+========================================================= */
+
+.user-message {
+    align-self: flex-end;
+
+    max-width: min(75%, 700px);
+
+    padding: 13px 17px;
+
+    color: #c4ffe1;
+
+    background: linear-gradient(
+        120deg,
+        rgba(0,255,163,.13),
+        rgba(0,255,163,.045)
+    );
+
+    border: 1px solid rgba(0,255,163,.22);
+
+    border-radius: 10px 10px 2px 10px;
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    overflow-wrap: anywhere;
+
+    animation: messageEnter .25s ease;
+}
+
+
+/* =========================================================
+   16. AI MESSAGE
+========================================================= */
+
+.bot-message {
+    align-self: flex-start;
+
+    width: fit-content;
+    max-width: 92%;
+
+    padding: 19px 22px;
+
+    color: var(--text);
+
+    background: rgba(14,25,19,.95);
+
+    border: 1px solid rgba(0,255,163,.12);
+    border-left: 3px solid var(--green);
+
+    border-radius: 2px 10px 10px 10px;
+
+    font-size: 13px;
+    line-height: 1.9;
+
+    overflow-wrap: anywhere;
+
+    animation: messageEnter .25s ease;
+}
+
+@keyframes messageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   17. INPUT WRAPPER
+========================================================= */
+
+.input-wrapper {
+    flex-shrink: 0;
+
+    padding: 15px 22px 13px;
+
+    background: rgba(9,18,13,.98);
+
+    border-top: 1px solid var(--border);
+}
+
+.input-area {
+    display: flex;
+
+    gap: 12px;
+}
+
+.input-area input {
+    flex: 1;
+    min-width: 0;
+
+    padding: 15px 17px;
+
+    color: var(--text);
+
+    background: #040907;
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    outline: none;
+
+    font-size: 12px;
+
+    transition: .25s ease;
+}
+
+.input-area input:focus {
+    border-color: var(--green);
+
+    box-shadow: 0 0 15px rgba(0,255,163,.09);
+}
+
+.input-area input::placeholder {
+    color: #64776b;
+}
+
+.input-area button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    padding: 0 23px;
+
+    color: #031109;
+
+    background: var(--green);
+
+    border: 1px solid var(--green);
+    border-radius: 7px;
+
+    font-family: var(--font-tech);
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition: .25s ease;
+}
+
+.input-area button:hover:not(:disabled) {
+    background: #a0ffd4;
+
+    box-shadow: 0 0 20px rgba(0,255,163,.25);
+
+    transform: translateY(-2px);
+}
+
+.input-area button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+.input-area button:active:not(:disabled) {
+    transform: scale(.97);
+}
+
+
+/* =========================================================
+   18. INPUT FOOTER
+========================================================= */
+
+.input-footer {
+    display: flex;
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-top: 12px;
+
+    color: #687d70;
+
+    font-family: var(--font-tech);
+    font-size: 8px;
+
+    letter-spacing: .6px;
+}
+
+
+/* =========================================================
+   19. KNOWLEDGE SECTION
+========================================================= */
+
+.knowledge-section {
+    width: 100%;
+    max-width: 1050px;
+
+    flex-shrink: 0;
+
+    margin: 30px auto 0;
+}
+
+.section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    margin-bottom: 16px;
+}
+
+.section-eyebrow {
+    color: var(--cyan);
+
+    font-family: var(--font-tech);
+    font-size: 8px;
+
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    margin-top: 6px;
+
+    font-family: var(--font-tech);
+    font-size: 12px;
+
+    letter-spacing: 2px;
+}
+
+.domain-count {
+    color: var(--muted);
+
+    font-family: var(--font-tech);
+    font-size: 8px;
+}
+
+
+/* =========================================================
+   20. KNOWLEDGE GRID
+========================================================= */
+
+.knowledge-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.knowledge-card {
+    display: flex;
+    align-items: center;
+
+    gap: 10px;
+
+    min-width: 0;
+    min-height: 65px;
+
+    padding: 17px 12px;
+
+    color: #b3cbbd;
+
+    background: linear-gradient(
+        145deg,
+        rgba(13,25,18,.95),
+        rgba(5,12,8,.95)
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    font-family: var(--font-tech);
+    font-size: 9px;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: .25s ease;
+}
+
+.knowledge-card span {
+    color: var(--green);
+    font-size: 8px;
+
+    flex-shrink: 0;
+}
+
+.knowledge-card:hover,
+.knowledge-card.active {
+    color: var(--green);
+
+    border-color: var(--border-bright);
+
+    background: rgba(0,255,163,.08);
+
+    box-shadow: 0 0 15px rgba(0,255,163,.06);
+
+    transform: translateY(-3px);
+}
+
+.knowledge-card:focus-visible {
+    outline: 2px solid var(--cyan);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   21. KNOWLEDGE DETAILS PANEL
+========================================================= */
+
+.knowledge-details {
+    position: relative;
+
+    width: 100%;
+
+    margin-top: 22px;
+    padding: 25px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(13,25,18,.98),
+        rgba(5,12,8,.98)
+    );
+
+    border: 1px solid var(--border-bright);
+    border-left: 3px solid var(--green);
+
+    border-radius: 9px;
+
+    animation: messageEnter .3s ease;
+}
+
+.knowledge-details[hidden] {
+    display: none;
+}
+
+#closeKnowledge {
+    display: block;
+
+    margin-left: auto;
+    margin-bottom: 20px;
+
+    padding: 9px 15px;
+
+    color: var(--green);
+
+    background: rgba(0,255,163,.06);
+
+    border: 1px solid var(--border);
+
+    border-radius: 5px;
+
+    font-family: var(--font-tech);
+    font-size: 9px;
+
+    cursor: pointer;
+
+    transition: .25s ease;
+}
+
+#closeKnowledge:hover {
+    background: rgba(0,255,163,.15);
+
+    border-color: var(--green);
+}
+
+#knowledgeContent > h2 {
+    margin-bottom: 22px;
+
+    color: var(--green);
+
+    font-family: var(--font-tech);
+    font-size: 20px;
+
+    letter-spacing: 2px;
+}
+
+#knowledgeContent > h3,
+.knowledge-info-section h3 {
+    margin: 22px 0 12px;
+
+    color: var(--cyan);
+
+    font-family: var(--font-tech);
+    font-size: 11px;
+
+    letter-spacing: 1.5px;
+}
+
+#knowledgeContent > p {
+    color: var(--text);
+
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.knowledge-info-section ul {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+
+    padding-left: 20px;
+}
+
+.knowledge-info-section li {
+    padding: 5px 0;
+
+    color: #b3cbbd;
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.knowledge-info-section li::marker {
+    color: var(--green);
+}
+
+.knowledge-info-section pre {
+    max-width: 100%;
+
+    padding: 17px;
+
+    overflow-x: auto;
+
+    color: #baffdc;
+
+    background: #030907;
+
+    border: 1px solid var(--border-bright);
+    border-radius: 6px;
+
+    font-family: var(--font-tech);
+    font-size: 12px;
+    line-height: 1.8;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   22. MARKDOWN RESPONSE
+========================================================= */
+
+.ai-answer {
+    width: 100%;
+    min-width: 0;
+
+    color: var(--text);
+
+    font-size: 13px;
+    line-height: 1.85;
+
+    overflow-wrap: anywhere;
+}
+
+.ai-answer h1,
+.ai-answer h2,
+.ai-answer h3,
+.ai-answer h4 {
+    margin: 22px 0 11px;
+
+    color: var(--green);
+
+    line-height: 1.5;
+}
+
+.ai-answer h1 {
+    font-size: 22px;
+}
+
+.ai-answer h2 {
+    padding-bottom: 8px;
+
+    font-size: 18px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.ai-answer h3 {
+    font-size: 15px;
+}
+
+.ai-answer h4 {
+    color: var(--cyan);
+    font-size: 13px;
+}
+
+.ai-answer p {
+    margin: 11px 0;
+}
+
+.ai-answer p:last-child {
+    margin-bottom: 0;
+}
+
+.ai-answer strong {
+    color: var(--green);
+}
+
+.ai-answer em {
+    color: var(--cyan);
+}
+
+.ai-answer ul,
+.ai-answer ol {
+    margin: 13px 0;
+    padding-left: 25px;
+}
+
+.ai-answer li {
+    margin-bottom: 7px;
+}
+
+.ai-answer li::marker {
+    color: var(--green);
+}
+
+.ai-answer code {
+    color: var(--cyan);
+
+    font-family: var(--font-tech);
+    font-size: 11px;
+}
+
+.ai-answer :not(pre) > code {
+    padding: 3px 6px;
+
+    background: rgba(0,229,255,.07);
+
+    border: 1px solid rgba(0,229,255,.12);
+    border-radius: 4px;
+}
+
+.ai-answer pre {
+    max-width: 100%;
+
+    margin: 16px 0;
+    padding: 16px;
+
+    overflow-x: auto;
+
+    background: #030907;
+
+    border: 1px solid var(--border-bright);
+    border-radius: 7px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #176c49 transparent;
+}
+
+.ai-answer pre code {
+    display: block;
+
+    color: #baffdc;
+
+    line-height: 1.8;
+
+    white-space: pre;
+}
+
+.ai-answer table {
+    display: block;
+
+    max-width: 100%;
+
+    margin: 16px 0;
+
+    overflow-x: auto;
+
+    border-collapse: collapse;
+
+    font-size: 12px;
+}
+
+.ai-answer th,
+.ai-answer td {
+    padding: 10px 13px;
+
+    border: 1px solid var(--border);
+
+    text-align: left;
+}
+
+.ai-answer th {
+    color: var(--green);
+    background: rgba(0,255,163,.07);
+}
+
+.ai-answer blockquote {
+    margin: 15px 0;
+    padding: 12px 16px;
+
+    color: var(--muted);
+
+    background: rgba(0,255,163,.035);
+
+    border-left: 3px solid var(--green);
+}
+
+.ai-answer a {
+    color: var(--cyan);
+    text-decoration: underline;
+}
+
+.ai-answer img {
+    max-width: 100%;
+    height: auto;
+
+    border-radius: 7px;
+}
+
+.ai-answer hr {
+    margin: 20px 0;
+
+    border: 0;
+    border-top: 1px solid var(--border);
+}
+
+
+/* =========================================================
+   23. MESSAGE METADATA
+========================================================= */
+
+.bot-message small {
+    display: block;
+
+    margin-top: 10px;
+    padding-top: 8px;
+
+    color: var(--cyan);
+
+    border-top: 1px solid var(--border);
+
+    font-family: var(--font-tech);
+    font-size: 8px;
+
+    letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   24. MOBILE OVERLAY
+========================================================= */
+
+.sidebar-overlay {
+    display: none;
+}
+
+
+/* =========================================================
+   25. TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    :root {
+        --sidebar-width: 220px;
+    }
+
+    .workspace {
+        padding: 22px;
+    }
+
+    .knowledge-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .top-bar {
+        padding: 0 22px;
+    }
+
+}
+
+
+/* =========================================================
+   26. MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .sidebar {
+        position: fixed;
+
+        top: 0;
+        left: 0;
+
+        width: 275px;
+        max-width: 85vw;
+
+        height: 100%;
+        height: 100dvh;
+
+        transform: translateX(-105%);
+
+        transition: transform .3s ease;
+
+        box-shadow: 15px 0 40px rgba(0,0,0,.35);
+    }
+
+    body.sidebar-open .sidebar {
+        transform: translateX(0);
+    }
+
+    .sidebar-close {
+        display: block;
+
+        width: 32px;
+        height: 32px;
+
+        color: var(--green);
+
+        background: rgba(0,255,163,.06);
+
+        border: 1px solid var(--border);
+        border-radius: 6px;
+
+        cursor: pointer;
+    }
+
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+
+        z-index: 15;
+
+        display: block;
+
+        background: rgba(0,0,0,.65);
+
+        opacity: 0;
+        visibility: hidden;
+
+        transition: .3s ease;
+    }
+
+    body.sidebar-open .sidebar-overlay {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .menu-button {
+        display: grid;
+        place-items: center;
+
+        width: 35px;
+        height: 35px;
+
+        color: var(--green);
+
+        background: rgba(0,255,163,.06);
+
+        border: 1px solid var(--border);
+        border-radius: 6px;
+
+        cursor: pointer;
+    }
+
+    .top-bar {
+        height: 65px;
+
+        padding: 0 14px;
+    }
+
+    .top-bar-left h1 {
+        font-size: 11px;
+    }
+
+    .top-bar-subtitle {
+        font-size: 7px;
+    }
+
+    .top-bar-right {
+        gap: 10px;
+    }
+
+    .connection-indicator {
+        font-size: 8px;
+    }
+
+    .version {
+        padding: 6px 8px;
+        font-size: 8px;
+    }
+
+    .workspace {
+        padding: 18px 12px;
+    }
+
+    .welcome-section {
+        margin-bottom: 17px;
+    }
+
+    .welcome-section h2 {
+        font-size: 27px;
+    }
+
+    .welcome-section > p {
+        font-size: 11px;
+    }
+
+    .chat-container {
+        flex-basis: 430px;
+        min-height: 430px;
+    }
+
+    .chat-header {
+        padding: 14px;
+    }
+
+    .chat-title h2 {
+        font-size: 10px;
+    }
+
+    .chat-title div > span {
+        font-size: 7px;
+    }
+
+    .engine-status {
+        font-size: 8px;
+    }
+
+    .chat-messages {
+        padding: 18px 13px;
+    }
+
+    .bot-message {
+        max-width: 100%;
+        padding: 15px;
+        font-size: 12px;
+    }
+
+    .user-message {
+        max-width: 90%;
+        font-size: 12px;
+    }
+
+    .input-wrapper {
+        padding: 12px 11px;
+    }
+
+    .input-area {
+        gap: 7px;
+    }
+
+    .input-area input {
+        padding: 13px 11px;
+        font-size: 11px;
+    }
+
+    .input-area button {
+        padding: 0 13px;
+        font-size: 9px;
+    }
+
+    .input-footer {
+        font-size: 7px;
+    }
+
+    .input-footer span:last-child {
+        display: none;
+    }
+
+    .knowledge-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .knowledge-details {
+        padding: 17px;
+    }
+
+    .knowledge-info-section ul {
+        grid-template-columns: 1fr;
+    }
+
+    #knowledgeContent > h2 {
+        font-size: 17px;
+    }
+
+}
+
+
+/* =========================================================
+   27. SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+
+    .welcome-section h2 {
+        font-size: 23px;
+    }
+
+    .knowledge-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .input-footer {
+        flex-wrap: wrap;
+    }
+
+    .chat-title div > span {
+        letter-spacing: 0;
+    }
+
+}
+
+
+/* =========================================================
+   28. REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+/* =========================================================
+   29. RESPONSIVE DESIGN — MOBILE & TABLET FIX
+========================================================= */
+
+/* TABLET */
+@media (max-width: 1000px) {
+    .sidebar {
+        width: 245px;
+    }
+
+    .workspace {
+        padding: 22px 18px;
+    }
+
+    .chat-container {
+        min-width: 0;
+    }
+
+    .knowledge-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* MOBILE */
+@media (max-width: 700px) {
+
+    html,
+    body {
+        width: 100%;
+        min-width: 0;
+        overflow-x: hidden;
+    }
+
+    .app-container {
+        width: 100%;
+        min-width: 0;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 20;
+
+        width: 275px;
+        max-width: 85vw;
+
+        height: 100vh;
+        height: 100dvh;
+
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+
+        transform: translateX(-105%);
+        transition: transform 0.3s ease;
+
+        box-shadow: 15px 0 40px rgba(0, 0, 0, 0.35);
+    }
+
+    body.sidebar-open .sidebar {
+        transform: translateX(0);
+    }
+
+    .sidebar-close {
+        display: block;
+    }
+
+    .sidebar-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 15;
+
+        display: block;
+
+        opacity: 0;
+        visibility: hidden;
+
+        transition: opacity 0.3s ease,
+                    visibility 0.3s ease;
+    }
+
+    body.sidebar-open .sidebar-overlay {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .menu-button {
+        display: grid;
+        place-items: center;
+
+        flex-shrink: 0;
+
+        width: 35px;
+        height: 35px;
+    }
+
+    .sidebar-top {
+        margin-bottom: 25px;
+    }
+
+    /* CHAT HISTORY */
+
+    .chat-history {
+        margin-top: 20px;
+    }
+
+    .history-action-button {
+        opacity: 1;
+    }
+
+    .chat-history-list {
+        max-height: 38vh;
+        overflow-y: auto;
+    }
+
+    /* TOP BAR */
+
+    .top-bar {
+        height: 65px;
+        min-height: 65px;
+
+        padding: 0 14px;
+        gap: 8px;
+    }
+
+    .top-bar-left {
+        min-width: 0;
+        gap: 10px;
+    }
+
+    .top-bar-left > div {
+        min-width: 0;
+    }
+
+    .top-bar-left h1 {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+
+    .top-bar-subtitle {
+        font-size: 7px;
+        letter-spacing: 1px;
+    }
+
+    .top-bar-right {
+        flex-shrink: 0;
+        gap: 10px;
+    }
+
+    .connection-indicator {
+        gap: 6px;
+        font-size: 8px;
+        letter-spacing: 0.5px;
+        white-space: nowrap;
+    }
+
+    .version {
+        padding: 6px 8px;
+        font-size: 8px;
+    }
+
+    /* MAIN WORKSPACE */
+
+    .main-content {
+        min-width: 0;
+    }
+
+    .workspace {
+        min-width: 0;
+        min-height: 0;
+
+        padding: 18px 12px;
+    }
+
+    .welcome-section {
+        margin-bottom: 17px;
+    }
+
+    .welcome-section h2 {
+        font-size: 27px;
+    }
+
+    .welcome-section > p {
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    /* CHAT CONTAINER */
+
+    .chat-container {
+        min-width: 0;
+
+        flex: 1 0 360px;
+        min-height: 360px;
+
+        max-width: 100%;
+    }
+
+    .chat-header {
+        padding: 13px;
+        gap: 8px;
+    }
+
+    .chat-title {
+        min-width: 0;
+        gap: 9px;
+    }
+
+    .terminal-icon {
+        flex-shrink: 0;
+
+        width: 32px;
+        height: 32px;
+    }
+
+    .chat-title h2 {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .chat-title div > span {
+        font-size: 7px;
+    }
+
+    .engine-status {
+        flex-shrink: 0;
+
+        gap: 5px;
+        font-size: 8px;
+        letter-spacing: 0;
+    }
+
+    /* CHAT MESSAGES */
+
+    .chat-messages {
+        min-width: 0;
+        min-height: 0;
+
+        padding: 18px 13px;
+        gap: 15px;
+
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .bot-message {
+        width: 100%;
+        max-width: 100%;
+
+        padding: 15px;
+
+        font-size: 12px;
+        line-height: 1.8;
+
+        overflow-wrap: anywhere;
+    }
+
+    .user-message {
+        max-width: 90%;
+        font-size: 12px;
+
+        overflow-wrap: anywhere;
+    }
+
+    /* INPUT AREA */
+
+    .input-wrapper {
+        padding: 12px 11px;
+    }
+
+    .input-area {
+        gap: 7px;
+    }
+
+    .input-area input {
+        min-width: 0;
+
+        min-height: 44px;
+        padding: 11px;
+
+        /* Prevents automatic zoom on mobile browsers */
+        font-size: 16px;
+    }
+
+    .input-area button {
+        flex-shrink: 0;
+
+        min-width: 65px;
+        min-height: 44px;
+
+        padding: 0 13px;
+        font-size: 9px;
+    }
+
+    .input-footer {
+        font-size: 7px;
+    }
+
+    .input-footer span:last-child {
+        display: none;
+    }
+
+    /* KNOWLEDGE SECTION */
+
+    .knowledge-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .knowledge-card {
+        min-height: 58px;
+        padding: 13px 10px;
+        font-size: 8px;
+    }
+
+    .knowledge-details {
+        padding: 17px;
+    }
+
+    .knowledge-info-section ul {
+        grid-template-columns: 1fr;
+    }
+
+    #knowledgeContent > h2 {
+        font-size: 17px;
+    }
+}
+
+
+/* SMALL PHONES */
+@media (max-width: 400px) {
+
+    .top-bar {
+        padding: 0 9px;
+    }
+
+    .top-bar-left {
+        gap: 7px;
+    }
+
+    .top-bar-left h1 {
+        font-size: 10px;
+    }
+
+    .top-bar-right {
+        gap: 6px;
+    }
+
+    .connection-indicator {
+        font-size: 7px;
+    }
+
+    .version {
+        display: none;
+    }
+
+    .workspace {
+        padding: 15px 9px;
+    }
+
+    .welcome-section h2 {
+        font-size: 23px;
+    }
+
+    .chat-container {
+        flex-basis: 340px;
+        min-height: 340px;
+    }
+
+    .chat-header {
+        padding: 11px 9px;
+    }
+
+    .engine-status {
+        font-size: 7px;
+    }
+
+    .knowledge-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .input-footer {
+        flex-wrap: wrap;
+    }
+
+    .chat-title div > span {
+        letter-spacing: 0;
+    }
+}
+
+
+/* EXTRA SMALL PHONES */
+@media (max-width: 350px) {
+
+    .connection-indicator {
+        font-size: 6px;
+        gap: 4px;
+    }
+
+    .chat-title h2 {
+        font-size: 9px;
+    }
+
+    .engine-status {
+        font-size: 6px;
+    }
+
+    .input-area button {
+        min-width: 55px;
+        padding: 0 9px;
+    }
+}
+
+
+/* LANDSCAPE PHONES */
+@media (max-width: 900px) and (max-height: 500px) {
+
+    .top-bar {
+        height: 55px;
+        min-height: 55px;
+    }
+
+    .workspace {
+        padding-top: 12px;
+        padding-bottom: 12px;
+    }
+
+    .welcome-section {
+        margin-bottom: 12px;
+    }
+
+    .welcome-section h2 {
+        font-size: 22px;
+    }
+
+    .chat-container {
+        flex-basis: 320px;
+        min-height: 320px;
+    }
+
+    .sidebar-top {
+        margin-bottom: 25px;
+    }
+}
+
+
+/* ACCESSIBILITY — REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
